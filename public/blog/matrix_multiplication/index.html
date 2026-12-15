@@ -46,7 +46,7 @@ By now, pretty much everyone has heard about the absurd number of open problems 
 By now, pretty much everyone has heard about the absurd number of open problems OpenAI has been solving over the last few months. The mathematical community is practically drowning in proofs of long-standing conjectures. Until recently, though, I had the impression (shared by quite a few mathematicians, I believe) that most of these proofs still lived inside the “convex hull” of known results and techniques. OpenAI’s new geometric theory of tensors, built on Strassen’s 1988 framework, is the first time I genuinely felt we’d stepped outside that convex hull. Its recent arithmetization even more so. I couldn’t tell you precisely why. I certainly haven’t read all the proofs (or even all the statements), and I’d have a hard time articulating what makes a mathematical idea feel genuinely new to me. So I won’t try. What I can do is walk you through the bits of this theory I’ve managed to understand, and hopefully convey some of what I find so exciting about it.">
 	<meta itemprop="datePublished" content="2026-12-15T13:15:57+01:00">
 	<meta itemprop="dateModified" content="2026-12-15T13:15:57+01:00">
-	<meta itemprop="wordCount" content="3362">
+	<meta itemprop="wordCount" content="3484">
 	<meta itemprop="keywords" content="Mathematics,Computer Science,Tensors,Matrix Multiplication,Complexity">
 <meta name="referrer" content="no-referrer-when-downgrade" />
 
@@ -312,6 +312,13 @@ Algorithmically, $T' \leq T$ means that computing $T'$ is no harder than computi
 </p>
 $$\langle r \rangle := \sum_{i = 1}^{r} e_i \otimes \dots \otimes e_i,$$<p>
 then $R(T) \leq r$ is equivalent to $T \leq \langle r \rangle$.</p>
+<p>We can also combine two $k$-tensors $T \in V_1 \otimes \dots \otimes V_k$ and $T' \in V'_1 \otimes \dots \otimes V'_k$ into a new $k$-tensor via their direct sum
+</p>
+$$T \oplus T' \in (V_1 \oplus V'_1) \otimes \dots \otimes (V_k \oplus V'_k)$$<p>
+and their Kronecker product
+</p>
+$$T \otimes T' \in (V_1 \otimes V'_1) \otimes \dots \otimes (V_k \otimes V'_k),$$<p>
+obtained by pairing up corresponding leg. There is some ambiguity in the notation, as $T \otimes T'$ could also be understood as a $2k$-tensor, context should make things clear. For $k = 2$, this is just the usual Kronecker product of matrices, and for matrix multiplication, $\langle n, m, \ell \rangle \otimes \langle n', m', \ell' \rangle = \langle nn', mm', \ell\ell' \rangle$.</p>
 <p>Strassen&rsquo;s insight was to pass to the <em>asymptotic</em> preorder:
 </p>
 $$T' \lesssim T \quad \Longleftrightarrow \quad (T')^{\otimes n} \leq T^{\otimes(n + o(n))} \quad \text{as } n \to \infty.$$<p>Now, for the geometers in the room: tensors equipped with $(\oplus, \otimes, \leq)$ form a preordered semiring<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>. When handed a commutative (semi)ring, what is your immediate reflex? To look at its spectrum, of course. For the rest of you, the spectrum is the space of morphisms into a nice target, here $\mathbb{R}_{\ge 0}$. Turns out, it was also Strassen&rsquo;s reflex!</p>

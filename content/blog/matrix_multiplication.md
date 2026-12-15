@@ -64,11 +64,18 @@ Bounding tensor rank sounds straightforward enough, except it is not at all. For
 
 The machinery we describe here was laid down by Strassen in 1988.
 
+
 First, we put a preorder on $k$-tensors. Given $T \in V_1 \otimes \dots \otimes V_k$ and $T' \in V'_1 \otimes \dots \otimes V'_k$, we write $T' \leq T$ (and say $T'$ is a *restriction* of $T$) if there exist $k$ linear maps $A_i : V_i \to V'_i$ such that
 $$T' = (A_1 \otimes \dots \otimes A_k)(T).$$
 Algorithmically, $T' \leq T$ means that computing $T'$ is no harder than computing $T$: you just apply free linear pre- and post-processing to each leg without adding any multiplications, so $R(T') \leq R(T)$. In particular, if we define the unit (diagonal) tensor of rank $r$ by
 $$\langle r \rangle := \sum_{i = 1}^{r} e_i \otimes \dots \otimes e_i,$$
 then $R(T) \leq r$ is equivalent to $T \leq \langle r \rangle$.
+
+We can also combine two $k$-tensors $T \in V_1 \otimes \dots \otimes V_k$ and $T' \in V'_1 \otimes \dots \otimes V'_k$ into a new $k$-tensor via their direct sum
+$$T \oplus T' \in (V_1 \oplus V'_1) \otimes \dots \otimes (V_k \oplus V'_k)$$
+and their Kronecker product
+$$T \otimes T' \in (V_1 \otimes V'_1) \otimes \dots \otimes (V_k \otimes V'_k),$$
+obtained by pairing up corresponding leg. There is some ambiguity in the notation, as $T \otimes T'$ could also be understood as a $2k$-tensor, context should make things clear. For $k = 2$, this is just the usual Kronecker product of matrices, and for matrix multiplication, $\langle n, m, \ell \rangle \otimes \langle n', m', \ell' \rangle = \langle nn', mm', \ell\ell' \rangle$.
 
 Strassen's insight was to pass to the *asymptotic* preorder:
 $$T' \lesssim T \quad \Longleftrightarrow \quad (T')^{\otimes n} \leq T^{\otimes(n + o(n))} \quad \text{as } n \to \infty.$$
