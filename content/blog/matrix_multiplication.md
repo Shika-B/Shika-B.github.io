@@ -16,7 +16,7 @@ By now, pretty much everyone has heard about the absurd number of open problems 
 Until recently, though, I had the impression (shared by quite a few mathematicians, I believe) that most of these proofs still lived inside the “convex hull” of known results and techniques.
 OpenAI's new geometric theory of tensors, built on Strassen's 1988 framework, is the first time I genuinely felt we'd stepped outside that convex hull. Its recent arithmetization even more so. I couldn't tell you precisely why. I certainly haven't read all the proofs (or even all the statements), and I'd have a hard time articulating what makes a mathematical idea feel genuinely new to me. So I won't try. What I can do is walk you through the bits of this theory I've managed to understand, and hopefully convey some of what I find so exciting about it.
 
-I think the best place to enter this theory is the matrix multiplication problem: finding the infimum $\omega$ of all exponents $\tau$ such that two $n \times n$ matrices can be multiplied in $O(n^{\tau})$ operations[^1]. For decades, a lot of people conjectured $\omega = 2$, while the best upper bounds humans could prove hovered somewhere around $2.37$. Recently, OpenAI released a pair of preprints claiming that $\omega = 9/4$ over every field, built on top of a framework they call *Euclidean geometry in the asymptotic spectrum of tensors*.
+I think the best place to enter this theory is the matrix multiplication problem: finding the infimum $\omega$ of all exponents $\tau$ such that two $n \times n$ matrices can be multiplied in $O(n^{\tau})$ operations. For decades, a lot of people conjectured $\omega = 2$, while the best upper bounds humans could prove hovered somewhere around $2.37$. Recently, OpenAI released a pair of preprints claiming that $\omega = 9/4$ over every field, built on top of a framework they call *Euclidean geometry in the asymptotic spectrum of tensors*.
 
 This post is an attempt to walk through that setup from scratch, starting from $2 \times 2$ matrices and ending with a proof using the geometric framework that $\omega \ge 2$ (and a glimpse as to how they extend that argument so that $9/4$ shows up). In particular, I will not discuss the upper bound on $\omega$, partly because I haven't understood it, and partly because I'm less interested in it. I will try to note explicitly when I sweep something nontrivial under the rug.
 
@@ -50,9 +50,9 @@ For Strassen's $2 \times 2$ identity, this immediately yields $\omega \leq \log_
 ## Bilinear computations as 3-tensors
 
 Strassen's algorithm, and bilinear complexity more generally, are cleaner to talk about once we break the artificial asymmetry between inputs and output. A bilinear map $(X, Y) \mapsto XY$ can just as well be packaged as a single $3$-tensor, and "running the computation" amounts to contracting against two of its coordinates. We make that precise: let $X$ be an $n \times m$ matrix and $Y$ be an $m \times \ell$ matrix (think of their entries $x_{ij}, y_{jk}$ as formal indeterminates, or as basis vectors of $\mathbb{F}^{n \times m}$ and $\mathbb{F}^{m \times \ell}$). The $3$-tensor encoding matrix multiplication is
-$$\langle n, m, \ell \rangle := \sum_{i < n} \sum_{j < m} \sum_{k < \ell} x_{ij} y_{jk} z_{ki}.$$
+$$\langle n, m, \ell \rangle := \sum_{i < n} \sum_{j < m} \sum_{k < \ell} x_{ij} y_{jk} z_{ik}.$$
 
-Once you agree to speak in terms of tensors, this is the only reasonable thing you can write down: the coefficient of $z_{ki}$ is $\sum_{j < m} x_{ij} y_{jk}$, the $(i, k)$-entry of $XY$.
+Once you agree to speak in terms of tensors, this is the only reasonable thing you can write down: the coefficient of $z_{ik}$ is $\sum_{j < m} x_{ij} y_{jk}$, the $(i, k)$-entry of $XY$.
 
 In this language, what we want is to bound the asymptotic **rank** of $\langle n, n, n \rangle$. Recall that the rank $R(T)$ of a tensor $T \in V_1 \otimes \dots \otimes V_k$ is the smallest integer $r$ such that $T$ can be written as a sum of $r$ elementary (rank-$1$) tensors:
 $$T = \sum_{\ell = 1}^{r} v_\ell^{(1)} \otimes \dots \otimes v_\ell^{(k)}.$$
@@ -73,7 +73,7 @@ then $R(T) \leq r$ is equivalent to $T \leq \langle r \rangle$.
 Strassen's insight was to pass to the *asymptotic* preorder:
 $$T' \lesssim T \quad \Longleftrightarrow \quad (T')^{\otimes n} \leq T^{\otimes(n + o(n))} \quad \text{as } n \to \infty.$$
 
-Now, for the geometers in the room: tensors equipped with $(\oplus, \otimes, \leq)$ form a preordered semiring[^2]. When handed a commutative (semi)ring, what is your immediate reflex? To look at its spectrum, of course. For the rest of you, the spectrum is the space of morphisms into a nice target, here $\mathbb{R}_{\ge 0}$. Turns out, it was also Strassen's reflex! 
+Now, for the geometers in the room: tensors equipped with $(\oplus, \otimes, \leq)$ form a preordered semiring[^1]. When handed a commutative (semi)ring, what is your immediate reflex? To look at its spectrum, of course. For the rest of you, the spectrum is the space of morphisms into a nice target, here $\mathbb{R}_{\ge 0}$. Turns out, it was also Strassen's reflex! 
 
 > __Strassen's asymptotic spectrum $\Delta(\mathbb{F}, k)$__:
 >
@@ -207,5 +207,4 @@ Once you see that placing tensor legs in $\mathbb{R}^2$ turns algebraic rank com
 # Comments 
 Sorry, I'm too lazy to load a proper comment system plugin: see the associated [github issue](https://github.com/Shika-B/Shika-B.github.io/issues/6).
 
-[^1]: Coppersmith and Winograd (1982) proved that no single fixed-size bilinear algorithm can attain this infimum (every $u \times u$ algorithm of rank $r$ satisfies $\omega < \log_u r$ strictly), which is why the complexity is given as an infimum.
-[^2]: No additive inverse $-T$ for the direct sum $\oplus$.
+[^1]: No additive inverse $-T$ for the direct sum $\oplus$.
