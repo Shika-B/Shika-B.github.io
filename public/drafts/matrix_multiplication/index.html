@@ -1,20 +1,24 @@
 <!DOCTYPE html>
 <html lang="en-us">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=58157&amp;path=livereload" data-no-instant defer></script>
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=58295&amp;path=livereload" data-no-instant defer></script>
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Notes on OpenAI&#39;s Euclidean tensor theory | Slow Data</title>
 <meta name="title" content="Notes on OpenAI&#39;s Euclidean tensor theory" />
-<meta name="description" content="By now, pretty much everyone has heard about the absurd stream of open math problems OpenAI has been solving over the last few months: the math community is practically drowning in proofs of long-standing conjectures. Until recently, though, many mathematicians (myself included) felt that most of these proofs still lived inside the &ldquo;convex hull&rdquo; of known results and techniques. OpenAI&rsquo;s new geometric theory of tensors, built on Strassen&rsquo;s 1988 framework, as well as its very recent arithmetization, are the first time it genuinely felt like we stepped outside that convex hull. Indeed, my personal feeling is that we actually substantially expanded our mathematical understanding rather than &ldquo;just filled holes&rdquo;. Obviously, I do not claim to have read or understood all the published proofs (or even all the statements they prove) and I could not cleanly articulate why earlier results did not give me that feeling of &ldquo;truly new&rdquo;, so I won&rsquo;t try. Instead, I&rsquo;ll walk through the ideas I managed to grasp from this geometric theory of tensors and give some context for why it opens up questions that previous techniques couldn&rsquo;t touch." />
+<meta name="description" content="It&rsquo;s been a while since I&rsquo;ve written anything here, so I forced myself to sit down and write this despite being rather busy. These are essentially my working notes, and I&rsquo;m sure there are mistakes. Please point them out in the comments!
+By now, pretty much everyone has heard about the absurd number of open problems OpenAI has been solving over the last few months. The mathematical community is practically drowning in proofs of long-standing conjectures.
+Until recently, though, I had the impression (shared by quite a few mathematicians, I believe) that most of these proofs still lived inside the “convex hull” of known results and techniques.
+OpenAI&rsquo;s new geometric theory of tensors, built on Strassen&rsquo;s 1988 framework, is the first time I genuinely felt we&rsquo;d stepped outside that convex hull. Its recent arithmetization even more so. I couldn&rsquo;t tell you precisely why. I certainly haven&rsquo;t read all the proofs (or even all the statements), and I&rsquo;d have a hard time articulating what makes a mathematical idea feel genuinely new to me. So I won&rsquo;t try. What I can do is walk you through the bits of this theory I&rsquo;ve managed to understand, and hopefully convey some of what I find so exciting about it." />
 <meta name="keywords" content="Mathematics,Computer Science,Tensors,Matrix Multiplication,Complexity," />
 
 
-<meta property="og:url" content="http://localhost:58157/drafts/matrix_multiplication/">
+<meta property="og:url" content="http://localhost:58295/drafts/matrix_multiplication/">
 	<meta property="og:site_name" content="Slow Data">
 	<meta property="og:title" content="Notes on OpenAI&#39;s Euclidean tensor theory">
-	<meta property="og:description" content="By now, pretty much everyone has heard about the absurd stream of open math problems OpenAI has been solving over the last few months: the math community is practically drowning in proofs of long-standing conjectures. Until recently, though, many mathematicians (myself included) felt that most of these proofs still lived inside the “convex hull” of known results and techniques. OpenAI’s new geometric theory of tensors, built on Strassen’s 1988 framework, as well as its very recent arithmetization, are the first time it genuinely felt like we stepped outside that convex hull. Indeed, my personal feeling is that we actually substantially expanded our mathematical understanding rather than “just filled holes”. Obviously, I do not claim to have read or understood all the published proofs (or even all the statements they prove) and I could not cleanly articulate why earlier results did not give me that feeling of “truly new”, so I won’t try. Instead, I’ll walk through the ideas I managed to grasp from this geometric theory of tensors and give some context for why it opens up questions that previous techniques couldn’t touch.">
+	<meta property="og:description" content="It’s been a while since I’ve written anything here, so I forced myself to sit down and write this despite being rather busy. These are essentially my working notes, and I’m sure there are mistakes. Please point them out in the comments!
+By now, pretty much everyone has heard about the absurd number of open problems OpenAI has been solving over the last few months. The mathematical community is practically drowning in proofs of long-standing conjectures. Until recently, though, I had the impression (shared by quite a few mathematicians, I believe) that most of these proofs still lived inside the “convex hull” of known results and techniques. OpenAI’s new geometric theory of tensors, built on Strassen’s 1988 framework, is the first time I genuinely felt we’d stepped outside that convex hull. Its recent arithmetization even more so. I couldn’t tell you precisely why. I certainly haven’t read all the proofs (or even all the statements), and I’d have a hard time articulating what makes a mathematical idea feel genuinely new to me. So I won’t try. What I can do is walk you through the bits of this theory I’ve managed to understand, and hopefully convey some of what I find so exciting about it.">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="drafts">
@@ -31,16 +35,18 @@
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Notes on OpenAI&#39;s Euclidean tensor theory">
-	<meta name="twitter:description" content="By now, pretty much everyone has heard about the absurd stream of open math problems OpenAI has been solving over the last few months: the math community is practically drowning in proofs of long-standing conjectures. Until recently, though, many mathematicians (myself included) felt that most of these proofs still lived inside the “convex hull” of known results and techniques. OpenAI’s new geometric theory of tensors, built on Strassen’s 1988 framework, as well as its very recent arithmetization, are the first time it genuinely felt like we stepped outside that convex hull. Indeed, my personal feeling is that we actually substantially expanded our mathematical understanding rather than “just filled holes”. Obviously, I do not claim to have read or understood all the published proofs (or even all the statements they prove) and I could not cleanly articulate why earlier results did not give me that feeling of “truly new”, so I won’t try. Instead, I’ll walk through the ideas I managed to grasp from this geometric theory of tensors and give some context for why it opens up questions that previous techniques couldn’t touch.">
+	<meta name="twitter:description" content="It’s been a while since I’ve written anything here, so I forced myself to sit down and write this despite being rather busy. These are essentially my working notes, and I’m sure there are mistakes. Please point them out in the comments!
+By now, pretty much everyone has heard about the absurd number of open problems OpenAI has been solving over the last few months. The mathematical community is practically drowning in proofs of long-standing conjectures. Until recently, though, I had the impression (shared by quite a few mathematicians, I believe) that most of these proofs still lived inside the “convex hull” of known results and techniques. OpenAI’s new geometric theory of tensors, built on Strassen’s 1988 framework, is the first time I genuinely felt we’d stepped outside that convex hull. Its recent arithmetization even more so. I couldn’t tell you precisely why. I certainly haven’t read all the proofs (or even all the statements), and I’d have a hard time articulating what makes a mathematical idea feel genuinely new to me. So I won’t try. What I can do is walk you through the bits of this theory I’ve managed to understand, and hopefully convey some of what I find so exciting about it.">
 
 
 
 
 	<meta itemprop="name" content="Notes on OpenAI&#39;s Euclidean tensor theory">
-	<meta itemprop="description" content="By now, pretty much everyone has heard about the absurd stream of open math problems OpenAI has been solving over the last few months: the math community is practically drowning in proofs of long-standing conjectures. Until recently, though, many mathematicians (myself included) felt that most of these proofs still lived inside the “convex hull” of known results and techniques. OpenAI’s new geometric theory of tensors, built on Strassen’s 1988 framework, as well as its very recent arithmetization, are the first time it genuinely felt like we stepped outside that convex hull. Indeed, my personal feeling is that we actually substantially expanded our mathematical understanding rather than “just filled holes”. Obviously, I do not claim to have read or understood all the published proofs (or even all the statements they prove) and I could not cleanly articulate why earlier results did not give me that feeling of “truly new”, so I won’t try. Instead, I’ll walk through the ideas I managed to grasp from this geometric theory of tensors and give some context for why it opens up questions that previous techniques couldn’t touch.">
+	<meta itemprop="description" content="It’s been a while since I’ve written anything here, so I forced myself to sit down and write this despite being rather busy. These are essentially my working notes, and I’m sure there are mistakes. Please point them out in the comments!
+By now, pretty much everyone has heard about the absurd number of open problems OpenAI has been solving over the last few months. The mathematical community is practically drowning in proofs of long-standing conjectures. Until recently, though, I had the impression (shared by quite a few mathematicians, I believe) that most of these proofs still lived inside the “convex hull” of known results and techniques. OpenAI’s new geometric theory of tensors, built on Strassen’s 1988 framework, is the first time I genuinely felt we’d stepped outside that convex hull. Its recent arithmetization even more so. I couldn’t tell you precisely why. I certainly haven’t read all the proofs (or even all the statements), and I’d have a hard time articulating what makes a mathematical idea feel genuinely new to me. So I won’t try. What I can do is walk you through the bits of this theory I’ve managed to understand, and hopefully convey some of what I find so exciting about it.">
 	<meta itemprop="datePublished" content="2026-12-15T13:15:57+01:00">
 	<meta itemprop="dateModified" content="2026-12-15T13:15:57+01:00">
-	<meta itemprop="wordCount" content="3427">
+	<meta itemprop="wordCount" content="3401">
 	<meta itemprop="keywords" content="Mathematics,Computer Science,Tensors,Matrix Multiplication,Complexity">
 <meta name="referrer" content="no-referrer-when-downgrade" />
 
@@ -245,10 +251,13 @@
   <main>
 
 <content>
-  <p>By now, pretty much everyone has heard about the absurd stream of open math problems OpenAI has been solving over the last few months: the math community is practically drowning in proofs of long-standing conjectures. Until recently, though, many mathematicians (myself included) felt that most of these proofs still lived inside the &ldquo;convex hull&rdquo; of known results and techniques. OpenAI&rsquo;s new geometric theory of tensors, built on Strassen&rsquo;s 1988 framework, as well as its very recent arithmetization, are the first time it genuinely felt like we stepped outside that convex hull. Indeed, my personal feeling is that we actually substantially expanded our mathematical understanding rather than &ldquo;just filled holes&rdquo;. Obviously, I do not claim to have read or understood all the published proofs (or even all the statements they prove) and I could not cleanly articulate why earlier results did not give me that feeling of &ldquo;truly new&rdquo;, so I won&rsquo;t try. Instead, I&rsquo;ll walk through the ideas I managed to grasp from this geometric theory of tensors and give some context for why it opens up questions that previous techniques couldn&rsquo;t touch.</p>
+  <p>It&rsquo;s been a while since I&rsquo;ve written anything here, so I forced myself to sit down and write this despite being rather busy. These are essentially my working notes, and I&rsquo;m sure there are mistakes. Please point them out in the comments!</p>
+<p>By now, pretty much everyone has heard about the absurd number of open problems OpenAI has been solving over the last few months. The mathematical community is practically drowning in proofs of long-standing conjectures.
+Until recently, though, I had the impression (shared by quite a few mathematicians, I believe) that most of these proofs still lived inside the “convex hull” of known results and techniques.
+OpenAI&rsquo;s new geometric theory of tensors, built on Strassen&rsquo;s 1988 framework, is the first time I genuinely felt we&rsquo;d stepped outside that convex hull. Its recent arithmetization even more so. I couldn&rsquo;t tell you precisely why. I certainly haven&rsquo;t read all the proofs (or even all the statements), and I&rsquo;d have a hard time articulating what makes a mathematical idea feel genuinely new to me. So I won&rsquo;t try. What I can do is walk you through the bits of this theory I&rsquo;ve managed to understand, and hopefully convey some of what I find so exciting about it.</p>
 <p>I think the best place to enter this theory is the matrix multiplication problem: finding the infimum $\omega$ of all exponents $\tau$ such that two $n \times n$ matrices can be multiplied in $O(n^{\tau})$ operations<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>. For decades, a lot of people conjectured $\omega = 2$, while the best upper bounds humans could prove hovered somewhere around $2.37$. Recently, OpenAI released a pair of preprints claiming that $\omega = 9/4$ over every field, built on top of a framework they call <em>Euclidean geometry in the asymptotic spectrum of tensors</em>.</p>
-<p>This post is an attempt to walk through that setup from scratch, starting from $2 \times 2$ matrices and ending with a proof using the geometric framework that $\omega \ge 2$ (and a glimpse as to how they extend that argument so that $9/4$ shows up). In particular, I will not discuss the upper bound on $\omega$, as this is not something I have understood nor something I am deeply interested in. I will try to note explicitly when I sweep something nontrivial under the rug.</p>
-<h2 id="some-context-and-why-">Some context and why $\omega < 3$?</h2>
+<p>This post is an attempt to walk through that setup from scratch, starting from $2 \times 2$ matrices and ending with a proof using the geometric framework that $\omega \ge 2$ (and a glimpse as to how they extend that argument so that $9/4$ shows up). In particular, I will not discuss the upper bound on $\omega$, partly because I haven&rsquo;t understood it, and partly because I&rsquo;m less interested in it. I will try to note explicitly when I sweep something nontrivial under the rug.</p>
+<h2 id="why-">Why $\omega < 3$?</h2>
 <p>The first reasonable question to ask is why $\omega$ is not just $3$, which is what the naive definition of matrix multiplication gives you. In 1969, Strassen showed that you can multiply two $2 \times 2$ matrices using only $7$ scalar multiplications instead of $8$.</p>
 <details style="opacity: 0.8;">
     <summary>Strassen&rsquo;s 7 products</summary>
@@ -336,18 +345,18 @@ $$\underset{\sim}{R}(T) = \max_{\phi \in \Delta(\mathbb{F}, k)} \phi(T).$$</bloc
 $$T \in \bigotimes_{x \in S} V_x.$$<p>
 We also call $T$ an $(S, X)$-tensor, or simply an $S$-tensor when $X$ is clear.</p>
 </blockquote>
-<p>Notice two immediate conveniences:</p>
+<p>This buys us two things:</p>
 <ol>
 <li>If $S \subset S'$, any $S$-tensor is automatically an $S'$-tensor (just set $V_x = \mathbb{F}$ for $x \in S' \setminus S$).</li>
 <li>The tensor product of an $S$-tensor $T$ and an $S'$-tensor $T'$ is an $(S \cup S')$-tensor (at any shared site $x \in S \cap S'$, the local vector space is simply $V_x \otimes V'_x$).</li>
 </ol>
-<p>Now, let&rsquo;s run a naive computation, see why I lied and fix that by passing to $X$-tensors.
-Look back at our matrix multiplication tensor $\langle n, n, n \rangle$ on three sites $\{x, y, z\}$:
+<p>Look back at our matrix multiplication tensor $\langle n, n, n \rangle$ on three sites $\{x, y, z\}$:
 </p>
 $$\langle n, n, n \rangle_{\{x,y,z\}} = \sum_{i,j,k < n} (e_i \otimes e_j)^{(x)} \otimes (e_j \otimes e_k)^{(y)} \otimes (e_k \otimes e_i)^{(z)} = \langle n \rangle_{\{x,y\}} \otimes \langle n \rangle_{\{y,z\}} \otimes \langle n \rangle_{\{z,x\}}.$$<p>
-Each factor $\langle n \rangle_{\{u, v\}} = \sum_{i < n} e_i \otimes e_i$ is just the $n \times n$ identity matrix between sites $u$ and $v$. By our normalization axiom, $\phi(\langle n \rangle) = n$. So by multiplicativity,
+Each factor $\langle n \rangle_{\{u, v\}} = \sum_{i < n} e_i \otimes e_i$ is just the $n \times n$ identity matrix between sites $u$ and $v$. By our normalization axiom, $\phi(\langle n \rangle) = n$. So by multiplicativity, we should get
 </p>
-$$\phi(\langle n, n, n \rangle) = \phi(\langle n \rangle_{\{x,y\}})\,\phi(\langle n \rangle_{\{y,z\}})\,\phi(\langle n \rangle_{\{z,x\}}) = n \cdot n \cdot n = n^3.$$<p>For $n = 2$, I just &ldquo;proved&rdquo; that $\phi(\langle 2, 2, 2 \rangle) = 8$, hence $R(\langle 2, 2, 2 \rangle) \ge 8$, directly contradicting Strassen&rsquo;s $7$-multiplication algorithm from the first section. Where is the lie? I silently assumed that a spectral point $\phi$ on $3$-tensors restricts <em>verbatim</em> (keeping the same normalization $\phi(\langle r \rangle) = r$) to a spectral point on $2$-tensors. There is no reason for that to hold, and as Strassen&rsquo;s $7 < 8$ just proved, it <em>cannot</em> hold. Different subsets $S \subset X$ live at different scales. This is a first hint of the geometry we will introduce.</p>
+$$\phi(\langle n, n, n \rangle) = \phi(\langle n \rangle_{\{x,y\}})\,\phi(\langle n \rangle_{\{y,z\}})\,\phi(\langle n \rangle_{\{z,x\}}) =^? n \cdot n \cdot n = n^3.$$<p>
+For $n = 2$, I&rsquo;ve just proved that multiplying two $2 \times 2$ matrices requires at least eight multiplications. Strassen would disagree.Where did I cheat?I silently assumed that a spectral point $\phi$ on $3$-tensors restricts <em>verbatim</em> (keeping the same normalization $\phi(\langle r \rangle) = r$) to a spectral point on $2$-tensors. There is no reason for that to hold, and as Strassen&rsquo;s $7 < 8$ just proved, it <em>cannot</em> hold. Different subsets $S \subset X$ live at different scales. This is a first hint of the geometry we will introduce.</p>
 <h2 id="spectral-prices-and-emergent-geometry">Spectral prices and emergent geometry</h2>
 <p>For any <em>fixed</em> finite $S \subset X$, the definition of $\Delta(\mathbb{F}, S)$ carries over unchanged from $\{1, \dots, k\}$ to $S$:</p>
 <ul>
@@ -370,7 +379,7 @@ is an element of $\Delta(\mathbb{F}, S)$ (and if $c_S = 0$, then $p \equiv 0$ on
 </ol>
 </blockquote>
 <p>Equivalently (the extrinsic view), this is a family of spectral points $\phi_S \in \Delta(\mathbb{F}, S)$ together with weights $c_S \ge 0$ such that the rescaled costs $p_S(T) = c_S \log_2 \phi_S(T)$ agree whenever $S \subset S'$.</p>
-<p>And right here, geometry appears out of thin air. Define, for any $x, y \in X$,
+<p>Now comes the part I find rather magical.. Define, for any $x, y \in X$,
 </p>
 $$d(x, y) := p(\langle 2 \rangle_{\{x, y\}}).$$<p>
 Then $d$ is automatically a pseudometric on $X$! Take the triangle inequality, for example: on $\{x, y, z\}$, the product $\langle 2 \rangle_{\{x, y\}} \otimes \langle 2 \rangle_{\{y, z\}}$ has two $\mathbb{F}^2$ legs sitting at site $y$. Applying the purely local contraction $e_i \otimes e_j \mapsto \delta_{ij}$ at site $y$ (and the identity at $x$ and $z$) leaves $\sum_i e_i \otimes e_i = \langle 2 \rangle_{\{x, z\}}$. Hence
@@ -378,7 +387,7 @@ Then $d$ is automatically a pseudometric on $X$! Take the triangle inequality, f
 $$\langle 2 \rangle_{\{x, z\}} \leq \langle 2 \rangle_{\{x, y\}} \otimes \langle 2 \rangle_{\{y, z\}}.$$<p>
 Applying Axioms 1 and 2 immediately gives
 </p>
-$$d(x, z) = p(\langle 2 \rangle_{\{x, z\}}) \leq p(\langle 2 \rangle_{\{x, y\}}) + p(\langle 2 \rangle_{\{y, z\}}) = d(x, y) + d(y, z).$$<p>I think it is a good moment to reflect on why introducing $X$-tensors pays off. Axiom 1 does not even make sense if you cannot multiply an $S$-tensor by an $S'$-tensor to get an $(S \cup S')$-tensor. And, because we actually pinned the feet of every tensor to sites in a common space $X$, we can now track geometric distances as computations compose.</p>
+$$d(x, z) = p(\langle 2 \rangle_{\{x, z\}}) \leq p(\langle 2 \rangle_{\{x, y\}}) + p(\langle 2 \rangle_{\{y, z\}}) = d(x, y) + d(y, z).$$<p>Remember when we introduced $X$-tensors ? This is why. Axiom 1 does not even make sense if you cannot multiply an $S$-tensor by an $S'$-tensor to get an $(S \cup S')$-tensor. And, because we actually pinned the feet of every tensor to sites in a common space $X$, we can now track geometric distances as computations compose.</p>
 <h2 id="euclidean-geometry-in-the-asymptotic-spectrum">Euclidean geometry in the asymptotic spectrum</h2>
 <p>At this point, we know that any spectral price $p$ induces a metric on $X$. The real theorem of OpenAI&rsquo;s November 2026 paper is that you can go the other way and realize <strong>Euclidean geometry</strong> inside the asymptotic spectrum.</p>
 <blockquote>
@@ -394,7 +403,7 @@ $$p(\langle 2 \rangle_S) = \frac{1}{2}\,\mathrm{Per}\!\left(\mathrm{conv}(S)\rig
 where $\mathrm{Per}(\mathrm{conv}(S))$ is the perimeter of the convex hull of $S$ (in a general real Hilbert space $H$, this generalizes to the normalized mean width of $\mathrm{conv}(S)$).</li>
 </ul>
 </blockquote>
-<p>Here, I am sweeping a lot under the rug. The proof is kinda hard, I&rsquo;ll leave in spoilers some rough ideas as to how they do that.</p>
+<p>Stuff under the rug alert: the proof is quite involved. I&rsquo;ve put my rough understanding of it in the spoiler below.”</p>
 <details style="opacity: 0.8;">
     <summary>What&rsquo;s under the rug: roughly how the proof works</summary>
     <div><p>The actual proof of the theorem has three main steps:</p>
@@ -405,7 +414,7 @@ where $\mathrm{Per}(\mathrm{conv}(S))$ is the perimeter of the convex hull of $S
 </ol></div>
 </details>
 <h2 id="turning-geometry-into-lower-bounds">Turning geometry into lower bounds</h2>
-<p>With the theorem in hand, the heart of the machinery is in place. A bilinear algorithm computing $\langle n, n, n \rangle$ gives a restriction $\langle n, n, n \rangle \leq T_{\mathrm{algo}}$, where $T_{\mathrm{algo}}$ encodes the computation. If we can place the sites in the geometric space and evaluate $p$ on both sides so that it yields a contradiction, we&rsquo;re done. Doing that for the lower bound of $9/4$ is quite involved, so let&rsquo;s do an elementary sanity check first: showing that $\omega \ge 2$ purely geometrically.</p>
+<p>Let&rsquo;s finally get back to matrix multiplication. A bilinear algorithm computing $\langle n, n, n \rangle$ gives a restriction $\langle n, n, n \rangle \leq T_{\mathrm{algo}}$, where $T_{\mathrm{algo}}$ encodes the computation. If we can place the sites in the geometric space and evaluate $p$ on both sides so that it yields a contradiction, we&rsquo;re done. Doing that for the lower bound of $9/4$ is quite involved, so let&rsquo;s do an elementary sanity check first: showing that $\omega \ge 2$ purely geometrically.</p>
 <p>Suppose $R(\langle n, n, n \rangle) \leq r$, i.e. $\langle n, n, n \rangle_{\{x,y,z\}} \leq \langle r \rangle_{\{x,y,z\}}$. Place $x, y, z \in \mathbb{R}^2$ at the vertices of an equilateral triangle of side length $1$, and apply our Euclidean spectral price $p$:</p>
 <ul>
 <li>On the left-hand side, by factorization and Axiom 1,
@@ -453,15 +462,15 @@ Showing that this $8/3$ tripod threshold actually forces $\omega \ge 9/4$ is how
 
 <p>
   
-  <a href="http://localhost:58157/tags/mathematics/">#Mathematics</a>
+  <a href="http://localhost:58295/tags/mathematics/">#Mathematics</a>
   
-  <a href="http://localhost:58157/tags/computer-science/">#Computer Science</a>
+  <a href="http://localhost:58295/tags/computer-science/">#Computer Science</a>
   
-  <a href="http://localhost:58157/tags/tensors/">#Tensors</a>
+  <a href="http://localhost:58295/tags/tensors/">#Tensors</a>
   
-  <a href="http://localhost:58157/tags/matrix-multiplication/">#Matrix Multiplication</a>
+  <a href="http://localhost:58295/tags/matrix-multiplication/">#Matrix Multiplication</a>
   
-  <a href="http://localhost:58157/tags/complexity/">#Complexity</a>
+  <a href="http://localhost:58295/tags/complexity/">#Complexity</a>
   
 </p>
 

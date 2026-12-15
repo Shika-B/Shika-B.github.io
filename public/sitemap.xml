@@ -2,110 +2,110 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:58157/</loc>
+    <loc>http://localhost:58295/</loc>
     <lastmod>2026-12-15T13:15:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/drafts/</loc>
+    <loc>http://localhost:58295/drafts/</loc>
     <lastmod>2026-12-15T13:15:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/blog/</loc>
+    <loc>http://localhost:58295/blog/</loc>
     <lastmod>2026-05-27T13:44:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/research/</loc>
+    <loc>http://localhost:58295/research/</loc>
   </url><url>
-    <loc>http://localhost:58157/tags/complexity/</loc>
+    <loc>http://localhost:58295/tags/complexity/</loc>
     <lastmod>2026-12-15T13:15:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/computer-science/</loc>
+    <loc>http://localhost:58295/tags/computer-science/</loc>
     <lastmod>2026-12-15T13:15:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/mathematics/</loc>
+    <loc>http://localhost:58295/tags/mathematics/</loc>
     <lastmod>2026-12-15T13:15:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/matrix-multiplication/</loc>
+    <loc>http://localhost:58295/tags/matrix-multiplication/</loc>
     <lastmod>2026-12-15T13:15:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/drafts/matrix_multiplication/</loc>
+    <loc>http://localhost:58295/drafts/matrix_multiplication/</loc>
     <lastmod>2026-12-15T13:15:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/</loc>
+    <loc>http://localhost:58295/tags/</loc>
     <lastmod>2026-12-15T13:15:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/tensors/</loc>
+    <loc>http://localhost:58295/tags/tensors/</loc>
     <lastmod>2026-12-15T13:15:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/drafts/nn_convergence/</loc>
+    <loc>http://localhost:58295/drafts/nn_convergence/</loc>
     <lastmod>2026-11-13T12:30:29+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/drafts/rkhs/</loc>
+    <loc>http://localhost:58295/drafts/rkhs/</loc>
     <lastmod>2026-09-29T10:17:29+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/drafts/questions/</loc>
+    <loc>http://localhost:58295/drafts/questions/</loc>
     <lastmod>2026-09-19T17:17:29+02:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/foundation-models/</loc>
+    <loc>http://localhost:58295/tags/foundation-models/</loc>
     <lastmod>2026-05-27T13:44:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/machine-learning/</loc>
+    <loc>http://localhost:58295/tags/machine-learning/</loc>
     <lastmod>2026-05-27T13:44:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/blog/tabular_foundation_models/</loc>
+    <loc>http://localhost:58295/blog/tabular_foundation_models/</loc>
     <lastmod>2026-05-27T13:44:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/tabular-prediction/</loc>
+    <loc>http://localhost:58295/tags/tabular-prediction/</loc>
     <lastmod>2026-05-27T13:44:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/bot/</loc>
+    <loc>http://localhost:58295/tags/bot/</loc>
     <lastmod>2026-04-18T06:08:29+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/llms/</loc>
+    <loc>http://localhost:58295/tags/llms/</loc>
     <lastmod>2026-04-18T06:08:29+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/blog/finetuning_shitpost/</loc>
+    <loc>http://localhost:58295/blog/finetuning_shitpost/</loc>
     <lastmod>2026-04-18T06:08:29+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/algorithm/</loc>
+    <loc>http://localhost:58295/tags/algorithm/</loc>
     <lastmod>2025-12-20T12:30:29+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/engineering/</loc>
+    <loc>http://localhost:58295/tags/engineering/</loc>
     <lastmod>2025-12-20T12:30:29+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/hashing/</loc>
+    <loc>http://localhost:58295/tags/hashing/</loc>
     <lastmod>2025-12-20T12:30:29+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/math/</loc>
+    <loc>http://localhost:58295/tags/math/</loc>
     <lastmod>2025-12-20T12:30:29+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/music/</loc>
+    <loc>http://localhost:58295/tags/music/</loc>
     <lastmod>2025-12-20T12:30:29+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/blog/shazam_100_loc/</loc>
+    <loc>http://localhost:58295/blog/shazam_100_loc/</loc>
     <lastmod>2025-12-20T12:30:29+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/signal-analysis/</loc>
+    <loc>http://localhost:58295/tags/signal-analysis/</loc>
     <lastmod>2025-12-20T12:30:29+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/blog/byte_pair_encoding/</loc>
+    <loc>http://localhost:58295/blog/byte_pair_encoding/</loc>
     <lastmod>2025-11-29T18:08:29+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/tokenizers/</loc>
+    <loc>http://localhost:58295/tags/tokenizers/</loc>
     <lastmod>2025-11-29T18:08:29+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/convex-optimization/</loc>
+    <loc>http://localhost:58295/tags/convex-optimization/</loc>
     <lastmod>2025-11-09T13:44:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/kkt/</loc>
+    <loc>http://localhost:58295/tags/kkt/</loc>
     <lastmod>2025-11-09T13:44:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/blog/lagrangian_duality/</loc>
+    <loc>http://localhost:58295/blog/lagrangian_duality/</loc>
     <lastmod>2025-11-09T13:44:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/linear-programming/</loc>
+    <loc>http://localhost:58295/tags/linear-programming/</loc>
     <lastmod>2025-11-09T13:44:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/tags/optimization/</loc>
+    <loc>http://localhost:58295/tags/optimization/</loc>
     <lastmod>2025-11-09T13:44:57+01:00</lastmod>
   </url><url>
-    <loc>http://localhost:58157/categories/</loc>
+    <loc>http://localhost:58295/categories/</loc>
   </url>
 </urlset>

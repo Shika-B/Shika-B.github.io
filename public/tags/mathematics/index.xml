@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>Mathematics on Slow Data</title>
-		<link>http://localhost:58157/tags/mathematics/</link>
+		<link>http://localhost:58295/tags/mathematics/</link>
 		<description>Recent content in Mathematics on Slow Data</description>
 		<generator>Hugo</generator>
 		<language>en-us</language>
@@ -12,19 +12,19 @@
 		
 			<lastBuildDate>Tue, 15 Dec 2026 13:15:57 +0100</lastBuildDate>
 		
-			<atom:link href="http://localhost:58157/tags/mathematics/index.xml" rel="self" type="application/rss+xml" />
+			<atom:link href="http://localhost:58295/tags/mathematics/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>Some notes on OpenAI Euclidean tensor theory</title>
-				<link>http://localhost:58157/drafts/matrix_multiplication/</link>
+				<title>Notes on OpenAI&#39;s Euclidean tensor theory</title>
+				<link>http://localhost:58295/drafts/matrix_multiplication/</link>
 				<pubDate>Tue, 15 Dec 2026 13:15:57 +0100</pubDate>
-				<guid>http://localhost:58157/drafts/matrix_multiplication/</guid>
+				<guid>http://localhost:58295/drafts/matrix_multiplication/</guid>
 				<description>&lt;p&gt;By now, pretty much everyone has heard about the absurd stream of open math problems OpenAI has been solving over the last few months: the math community is practically drowning in proofs of long-standing conjectures. Until recently, though, many mathematicians (myself included) felt that most of these proofs still lived inside the &amp;ldquo;convex hull&amp;rdquo; of known results and techniques. OpenAI&amp;rsquo;s new geometric theory of tensors, built on Strassen&amp;rsquo;s 1988 framework, as well as its very recent arithmetization, are the first time it genuinely felt like we stepped outside that convex hull. Indeed, my personal feeling is that we actually substantially expanded our mathematical understanding rather than &amp;ldquo;just filled holes&amp;rdquo;. Obviously, I do not claim to have read or understood all the published proofs (or even all the statements they prove) and I could not cleanly articulate why earlier results did not give me that feeling of &amp;ldquo;truly new&amp;rdquo;, so I won&amp;rsquo;t try. Instead, I&amp;rsquo;ll walk through the ideas I managed to grasp from this geometric theory of tensors and give some context for why it opens up questions that previous techniques couldn&amp;rsquo;t touch.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Lagrangian Duality, KKT conditions and LP duality</title>
-				<link>http://localhost:58157/blog/lagrangian_duality/</link>
+				<link>http://localhost:58295/blog/lagrangian_duality/</link>
 				<pubDate>Sun, 09 Nov 2025 13:44:57 +0100</pubDate>
-				<guid>http://localhost:58157/blog/lagrangian_duality/</guid>
+				<guid>http://localhost:58295/blog/lagrangian_duality/</guid>
 				<description>&lt;h2 id=&#34;optimization-context&#34;&gt;Optimization context&lt;/h2&gt;&#xA;&lt;p&gt;Let&amp;rsquo;s imagine for a moment we are trying to solve a class of &lt;em&gt;constrained&lt;/em&gt; optimization problems of the form&#xA;&lt;/p&gt;&#xA;$$\begin{align*}&#xA;    &amp;\inf_x f(x) \\&#xA;    &amp;\text{subject to } &amp;g_i(x) \leq 0 \text{ for } 1 \leq i \leq m \\&#xA;                        &amp;&amp;h_j(x) = 0, \text{ for } 1 \leq j \leq n&#xA;\end{align*} &#xA;$$&lt;p&gt;&#xA;where $f, g_1, \ldots, g_m, h_1, \ldots, h_n \in \mathcal{C}$ for $\mathcal{C}$ a fixed class of smooth functions. We fix such a problem $(P)$. What is a reasonable strategy to solve this?&lt;/p&gt;</description>
 			</item>
 	</channel>
