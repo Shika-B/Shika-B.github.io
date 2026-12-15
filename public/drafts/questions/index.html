@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-us">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=58157&amp;path=livereload" data-no-instant defer></script>
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,15 +16,40 @@ Why is logistics regression a thing ? Why not use (continuous) linear regression
 
     Answer
     Such a process will be extremely sensitive to outliers.
-Indeed, consider the following case:" />
+Indeed, consider the following case:
+In [1]: from scipy import stats
+In [2]: x = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 100]
+In [3]: y = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0]
+In [4]: slope, intercept, r, p, std_err = stats.linregress(x, y)
+In [5]: slope
+Out[5]: np.float64(-0.004746036554579422)
+In [6]: intercept
+Out[6]: np.float64(0.4998485307482581)
+All data with $x = 1$ gets misclassified as $y = 0$
+
+
+
+
+How can one force an LLM to output text obeing a given JSON/YAML/CSV specification ?
+
+    Answer
+    Given a context-free grammar describing your specification, build an associated finite automaton over the token vocabulary of the LLM. Before taking the softmax over the logits, set the logits associated to co-unreachable states (those from which it is impossible to reach a final state) to $-\infty$ so that their probability are zero-ed out.
+This is actually implemented in many inference engines such as vLLM and llama.cpp!
+
+
+
+" />
 <meta name="keywords" content="" />
 
 
-<meta property="og:url" content="http://localhost:1313/drafts/questions/">
+<meta property="og:url" content="http://localhost:58157/drafts/questions/">
 	<meta property="og:site_name" content="Slow Data">
 	<meta property="og:title" content="Questions">
 	<meta property="og:description" content="Questions Here’s a list of questions I like, in no particular order. Some have clear answers I know about, some have less clear answers I know about (half-open) and some are open questions (to me, of course). Please reach out if you feel you have any interesting comment to make on them!
-Closed questions Why is logistics regression a thing ? Why not use (continuous) linear regression via $y = \cases{1 \text{ if } y_\mathrm{pred} &gt; 0.5 \\ 0 \text{ otherwise}}$ Answer Such a process will be extremely sensitive to outliers. Indeed, consider the following case:">
+Closed questions Why is logistics regression a thing ? Why not use (continuous) linear regression via $y = \cases{1 \text{ if } y_\mathrm{pred} &gt; 0.5 \\ 0 \text{ otherwise}}$ Answer Such a process will be extremely sensitive to outliers. Indeed, consider the following case:
+In [1]: from scipy import stats In [2]: x = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 100] In [3]: y = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0] In [4]: slope, intercept, r, p, std_err = stats.linregress(x, y) In [5]: slope Out[5]: np.float64(-0.004746036554579422) In [6]: intercept Out[6]: np.float64(0.4998485307482581) All data with $x = 1$ gets misclassified as $y = 0$
+How can one force an LLM to output text obeing a given JSON/YAML/CSV specification ? Answer Given a context-free grammar describing your specification, build an associated finite automaton over the token vocabulary of the LLM. Before taking the softmax over the logits, set the logits associated to co-unreachable states (those from which it is impossible to reach a final state) to $-\infty$ so that their probability are zero-ed out.
+This is actually implemented in many inference engines such as vLLM and llama.cpp!">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="drafts">
@@ -37,14 +62,20 @@ Closed questions Why is logistics regression a thing ? Why not use (continuous) 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Questions">
 	<meta name="twitter:description" content="Questions Here’s a list of questions I like, in no particular order. Some have clear answers I know about, some have less clear answers I know about (half-open) and some are open questions (to me, of course). Please reach out if you feel you have any interesting comment to make on them!
-Closed questions Why is logistics regression a thing ? Why not use (continuous) linear regression via $y = \cases{1 \text{ if } y_\mathrm{pred} &gt; 0.5 \\ 0 \text{ otherwise}}$ Answer Such a process will be extremely sensitive to outliers. Indeed, consider the following case:">
+Closed questions Why is logistics regression a thing ? Why not use (continuous) linear regression via $y = \cases{1 \text{ if } y_\mathrm{pred} &gt; 0.5 \\ 0 \text{ otherwise}}$ Answer Such a process will be extremely sensitive to outliers. Indeed, consider the following case:
+In [1]: from scipy import stats In [2]: x = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 100] In [3]: y = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0] In [4]: slope, intercept, r, p, std_err = stats.linregress(x, y) In [5]: slope Out[5]: np.float64(-0.004746036554579422) In [6]: intercept Out[6]: np.float64(0.4998485307482581) All data with $x = 1$ gets misclassified as $y = 0$
+How can one force an LLM to output text obeing a given JSON/YAML/CSV specification ? Answer Given a context-free grammar describing your specification, build an associated finite automaton over the token vocabulary of the LLM. Before taking the softmax over the logits, set the logits associated to co-unreachable states (those from which it is impossible to reach a final state) to $-\infty$ so that their probability are zero-ed out.
+This is actually implemented in many inference engines such as vLLM and llama.cpp!">
 
 
 
 
 	<meta itemprop="name" content="Questions">
 	<meta itemprop="description" content="Questions Here’s a list of questions I like, in no particular order. Some have clear answers I know about, some have less clear answers I know about (half-open) and some are open questions (to me, of course). Please reach out if you feel you have any interesting comment to make on them!
-Closed questions Why is logistics regression a thing ? Why not use (continuous) linear regression via $y = \cases{1 \text{ if } y_\mathrm{pred} &gt; 0.5 \\ 0 \text{ otherwise}}$ Answer Such a process will be extremely sensitive to outliers. Indeed, consider the following case:">
+Closed questions Why is logistics regression a thing ? Why not use (continuous) linear regression via $y = \cases{1 \text{ if } y_\mathrm{pred} &gt; 0.5 \\ 0 \text{ otherwise}}$ Answer Such a process will be extremely sensitive to outliers. Indeed, consider the following case:
+In [1]: from scipy import stats In [2]: x = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 100] In [3]: y = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0] In [4]: slope, intercept, r, p, std_err = stats.linregress(x, y) In [5]: slope Out[5]: np.float64(-0.004746036554579422) In [6]: intercept Out[6]: np.float64(0.4998485307482581) All data with $x = 1$ gets misclassified as $y = 0$
+How can one force an LLM to output text obeing a given JSON/YAML/CSV specification ? Answer Given a context-free grammar describing your specification, build an associated finite automaton over the token vocabulary of the LLM. Before taking the softmax over the logits, set the logits associated to co-unreachable states (those from which it is impossible to reach a final state) to $-\infty$ so that their probability are zero-ed out.
+This is actually implemented in many inference engines such as vLLM and llama.cpp!">
 	<meta itemprop="datePublished" content="2026-09-19T17:17:29+02:00">
 	<meta itemprop="dateModified" content="2026-09-19T17:17:29+02:00">
 	<meta itemprop="wordCount" content="246">

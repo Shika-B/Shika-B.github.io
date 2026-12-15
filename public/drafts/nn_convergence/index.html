@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=58157&amp;path=livereload" data-no-instant defer></script>
+  <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Neural networks convergence | Slow Data</title>
+<meta name="title" content="Neural networks convergence" />
+<meta name="description" content="Neural Networks Convergence
+This is going to be a math-heavy post, as my goal is to share my understanding of where the mathematics community is at in terms of understanding neural networks. Unsurprisingly, we&rsquo;re still kind of far from a theory of everything. But, perhaps more surprisingly, this is not a hopeless quest. The field is making significant progress: the models studied are getting closer to the ones used in practice, and the trial-and-error process deep learning practitioners go through is increasingly guided by theory. See for instance $\mu$P TODO: Ref" />
+<meta name="keywords" content="" />
+
+
+<meta property="og:url" content="http://localhost:58157/drafts/nn_convergence/">
+	<meta property="og:site_name" content="Slow Data">
+	<meta property="og:title" content="Neural networks convergence">
+	<meta property="og:description" content="Neural Networks Convergence This is going to be a math-heavy post, as my goal is to share my understanding of where the mathematics community is at in terms of understanding neural networks. Unsurprisingly, we’re still kind of far from a theory of everything. But, perhaps more surprisingly, this is not a hopeless quest. The field is making significant progress: the models studied are getting closer to the ones used in practice, and the trial-and-error process deep learning practitioners go through is increasingly guided by theory. See for instance $\mu$P TODO: Ref">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="drafts">
+		<meta property="article:published_time" content="2026-11-13T12:30:29+01:00">
+		<meta property="article:modified_time" content="2026-11-13T12:30:29+01:00">
+
+
+
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Neural networks convergence">
+	<meta name="twitter:description" content="Neural Networks Convergence This is going to be a math-heavy post, as my goal is to share my understanding of where the mathematics community is at in terms of understanding neural networks. Unsurprisingly, we’re still kind of far from a theory of everything. But, perhaps more surprisingly, this is not a hopeless quest. The field is making significant progress: the models studied are getting closer to the ones used in practice, and the trial-and-error process deep learning practitioners go through is increasingly guided by theory. See for instance $\mu$P TODO: Ref">
+
+
+
+
+	<meta itemprop="name" content="Neural networks convergence">
+	<meta itemprop="description" content="Neural Networks Convergence This is going to be a math-heavy post, as my goal is to share my understanding of where the mathematics community is at in terms of understanding neural networks. Unsurprisingly, we’re still kind of far from a theory of everything. But, perhaps more surprisingly, this is not a hopeless quest. The field is making significant progress: the models studied are getting closer to the ones used in practice, and the trial-and-error process deep learning practitioners go through is increasingly guided by theory. See for instance $\mu$P TODO: Ref">
+	<meta itemprop="datePublished" content="2026-11-13T12:30:29+01:00">
+	<meta itemprop="dateModified" content="2026-11-13T12:30:29+01:00">
+	<meta itemprop="wordCount" content="667">
+<meta name="referrer" content="no-referrer-when-downgrade" />
+
+  <style>
+  :root {
+    --width: 1024px;
+    --font-main: Verdana, sans-serif;
+    --font-secondary: Verdana, sans-serif;
+    --font-scale: 1em;
+    --background-color: #01242e;
+    --heading-color: #eee;
+    --text-color: #ddd;
+    --link-color: #8cc2dd;
+    --visited-color: #8b6fcb;
+    --blockquote-color: #ccc;
+
+
+  }
+
+  @media (prefers-color-scheme: white) {
+    :root {
+      --background-color: #fff;
+      --heading-color: #222;
+      --text-color: #444;
+      --link-color: #3273dc;
+      --visited-color: #8b6fcb;
+      --blockquote-color: #222;
+    }
+  }
+
+  body {
+    font-family: var(--font-secondary);
+    font-size: var(--font-scale);
+    margin: auto;
+    padding: 20px;
+    max-width: var(--width);
+    text-align: left;
+    background-color: var(--background-color);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+    color: var(--text-color);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-main);
+    color: var(--heading-color);
+  }
+
+  a {
+    color: var(--link-color);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  nav a {
+    margin-right: 8px;
+  }
+
+  strong,
+  b {
+    color: var(--heading-color);
+  }
+
+  button {
+    margin: 0;
+    cursor: pointer;
+  }
+
+  time {
+    font-family: monospace;
+    font-style: normal;
+    font-size: 15px;
+  }
+
+  main {
+    line-height: 1.6;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px dashed;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  code {
+    font-family: monospace;
+    padding: 2px;
+    border-radius: 3px;
+  }
+
+  blockquote {
+    border-left: 1px solid #999;
+    color: var(--blockquote-color);
+    padding-left: 20px;
+    font-style: italic;
+  }
+
+  footer {
+    padding: 25px 0;
+    text-align: center;
+  }
+
+  .title:hover {
+    text-decoration: none;
+  }
+
+  .title h1 {
+    font-size: 1.5em;
+  }
+
+  .inline {
+    width: auto !important;
+  }
+
+  .highlight,
+  .code {
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    overflow-x: auto;
+  }
+
+  .highlight pre,
+  .code pre {
+    padding-left: 1em;
+    padding-right: 1em;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+   
+  ul.blog-posts {
+    list-style-type: none;
+    padding: unset;
+  }
+
+  ul.blog-posts li {
+    display: flex;
+  }
+
+  ul.blog-posts li span {
+    flex: 0 0 130px;
+  }
+
+  ul.blog-posts li a:visited {
+    color: var(--visited-color);
+  }
+</style>
+
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+
+<script>
+  MathJax = {
+    tex: {
+      displayMath: [['\\[', '\\]'], ['$$', '$$']],  
+      inlineMath: [['$', '$']]                  
+    },
+    loader:{
+      load: ['ui/safe']
+    },
+  };
+</script>
+  
+</head>
+
+<body>
+  <header><a href="/" class="title">
+  <h2>Slow Data</h2>
+</a>
+<nav>
+<a href="/">About</a>
+
+<a href="/blog/">Blog</a>
+
+<a href="/drafts/">Drafts</a>
+
+<a href="/research/">Research</a>
+
+</nav>
+</header>
+  <main>
+
+<content>
+  <h1 id="neural-networks-convergence">Neural Networks Convergence</h1>
+<p>This is going to be a math-heavy post, as my goal is to share my understanding of where the mathematics community is at in terms of understanding neural networks. Unsurprisingly, we&rsquo;re still kind of far from a theory of everything. But, perhaps more surprisingly, this is not a hopeless quest. The field is making significant progress: the models studied are getting closer to the ones used in practice, and the trial-and-error process deep learning practitioners go through is increasingly guided by theory. See for instance $\mu$P TODO: Ref</p>
+<p>Given an MLP with $d$ layers, where each of the $d-1$ hidden layers is of width $w$, there a three obvious limiting cases one can be interested: when $d$ stays fixed and $w$ goes to $\infty$, when $w$ stays fixed and $d$ goes to $\infty$ and when both are taken to $\infty$. Each of these cases provably converge to specific known dynamics that we will describe. Of course, to give some kind of meaning to these limits, renormalization is necessary, and the choice of this renormalization is not innocent: it determines completely different limiting dynamics.
+We will describe a few results:</p>
+<ul>
+<li>When $w$ is taken to $\infty$ with $d$ fixed, depending on the normalization chosen, either the Neural Tangent Kernel (NTK) regime [Jacot, Gabriel &amp; Hongler, 2018] or the mean-field regime [Mei, Montanari &amp; Nguyen, 2018; Chizat &amp; Bach, 2018; Rotskoff &amp; Vanden-Eijnden, 2018; Sirignano &amp; Spiliopoulos, 2020] arises. In the former, the network behaves like a kernel method and its features stay frozen at initialization; in the latter, the parameters are described by a probability measure evolving along a Wasserstein gradient flow, and features are learned.</li>
+<li>When $d$ is taken to $\infty$ with $w$ fixed, and provided the network has residual connections scaled appropriately with depth, i.e. $h^{(\ell+1)} = h^{(\ell)} + \frac{1}{d}\, g\big(h^{(\ell)}, \theta^{(\ell)}\big)$, the forward pass becomes the discretization of an ordinary differential equation: this is the Neural ODE framework [E, 2017; Haber &amp; Ruthotto, 2017; Chen et al., 2018]. The scaling matters here too: with a $1/\sqrt{d}$ scaling and i.i.d. initialization, one obtains a stochastic differential equation instead [Marion et al., 2022]. When one considers architectures more complex than MLPs, such as Transformers, tokens interact through attention and behave like a system of interacting particles; the ODE is then replaced by a PDE (a continuity equation) on the distribution of tokens [Sander et al., 2022; Geshkovski et al., 2023].</li>
+<li>When both $w$ and $d$ are taken to $\infty$, one has to be careful, as the two limits need not commute. Mean-field analyses of infinitely deep and wide ResNets describe the training dynamics as a gradient flow over measures indexed by depth [Lu et al., 2020; Ding et al., 2022; Barboni, Peyré &amp; Vialard, 2024], and for residual networks with $1/\sqrt{d}$ branch scaling, the width and depth limits do commute [Hayou &amp; Yang, 2023].</li>
+<li>Finally, these limits are not only of theoretical interest. The Maximal Update Parametrization ($\mu$P) [Yang &amp; Hu, 2021] is the unique (up to symmetries) way of scaling initializations and learning rates with $w$ so that every layer learns features in the infinite-width limit, extending the mean-field scaling to deep networks. Because training then has a well-defined limit as $w \to \infty$, the optimal hyperparameters stabilize as width grows. This enables <em>$\mu$Transfer</em> [Yang et al., 2022]: tuning hyperparameters on a small model and reusing them directly on a much larger one, a practice now used to train large language models. Its depth counterpart, Depth-$\mu$P [Yang et al., 2023; Bordelon et al., 2024], does the same as $d \to \infty$.</li>
+</ul>
+<p>Throughout the whole article, we will always consider the simplest case first to describe the theory and then discuss the existing generalizations. For deep networks, we will consider a $d$-layer MLP where each hidden layer has width $w$, with a smooth activation function $\sigma$ ($\mathrm{ReLU}$ works out too, but it needs some extra care that we avoid here), and for shallow networks we will fix $d = 2$. Explicitly, we will write:</p>
+
+</content>
+
+
+
+<p>
+  
+</p>
+
+  </main>
+  <footer>Made with <a href="https://github.com/janraasch/hugo-bearblog/">Hugo ʕ•ᴥ•ʔ Bear</a>
+</footer>
+
+  
+</body>
+
+</html>
