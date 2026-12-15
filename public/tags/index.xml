@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>Tags on Slow Data</title>
-		<link>http://localhost:58295/tags/</link>
+		<link>http://localhost:61339/tags/</link>
 		<description>Recent content in Tags on Slow Data</description>
 		<generator>Hugo</generator>
 		<language>en-us</language>
@@ -12,152 +12,152 @@
 		
 			<lastBuildDate>Tue, 15 Dec 2026 13:15:57 +0100</lastBuildDate>
 		
-			<atom:link href="http://localhost:58295/tags/index.xml" rel="self" type="application/rss+xml" />
+			<atom:link href="http://localhost:61339/tags/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>Complexity</title>
-				<link>http://localhost:58295/tags/complexity/</link>
+				<link>http://localhost:61339/tags/complexity/</link>
 				<pubDate>Tue, 15 Dec 2026 13:15:57 +0100</pubDate>
-				<guid>http://localhost:58295/tags/complexity/</guid>
+				<guid>http://localhost:61339/tags/complexity/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Computer Science</title>
-				<link>http://localhost:58295/tags/computer-science/</link>
+				<link>http://localhost:61339/tags/computer-science/</link>
 				<pubDate>Tue, 15 Dec 2026 13:15:57 +0100</pubDate>
-				<guid>http://localhost:58295/tags/computer-science/</guid>
+				<guid>http://localhost:61339/tags/computer-science/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Mathematics</title>
-				<link>http://localhost:58295/tags/mathematics/</link>
+				<link>http://localhost:61339/tags/mathematics/</link>
 				<pubDate>Tue, 15 Dec 2026 13:15:57 +0100</pubDate>
-				<guid>http://localhost:58295/tags/mathematics/</guid>
+				<guid>http://localhost:61339/tags/mathematics/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Matrix Multiplication</title>
-				<link>http://localhost:58295/tags/matrix-multiplication/</link>
+				<link>http://localhost:61339/tags/matrix-multiplication/</link>
 				<pubDate>Tue, 15 Dec 2026 13:15:57 +0100</pubDate>
-				<guid>http://localhost:58295/tags/matrix-multiplication/</guid>
+				<guid>http://localhost:61339/tags/matrix-multiplication/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Tensors</title>
-				<link>http://localhost:58295/tags/tensors/</link>
+				<link>http://localhost:61339/tags/tensors/</link>
 				<pubDate>Tue, 15 Dec 2026 13:15:57 +0100</pubDate>
-				<guid>http://localhost:58295/tags/tensors/</guid>
+				<guid>http://localhost:61339/tags/tensors/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Foundation Models</title>
-				<link>http://localhost:58295/tags/foundation-models/</link>
+				<link>http://localhost:61339/tags/foundation-models/</link>
 				<pubDate>Wed, 27 May 2026 13:44:57 +0100</pubDate>
-				<guid>http://localhost:58295/tags/foundation-models/</guid>
+				<guid>http://localhost:61339/tags/foundation-models/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Machine Learning</title>
-				<link>http://localhost:58295/tags/machine-learning/</link>
+				<link>http://localhost:61339/tags/machine-learning/</link>
 				<pubDate>Wed, 27 May 2026 13:44:57 +0100</pubDate>
-				<guid>http://localhost:58295/tags/machine-learning/</guid>
+				<guid>http://localhost:61339/tags/machine-learning/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Tabular Prediction</title>
-				<link>http://localhost:58295/tags/tabular-prediction/</link>
+				<link>http://localhost:61339/tags/tabular-prediction/</link>
 				<pubDate>Wed, 27 May 2026 13:44:57 +0100</pubDate>
-				<guid>http://localhost:58295/tags/tabular-prediction/</guid>
+				<guid>http://localhost:61339/tags/tabular-prediction/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Bot</title>
-				<link>http://localhost:58295/tags/bot/</link>
+				<link>http://localhost:61339/tags/bot/</link>
 				<pubDate>Sat, 18 Apr 2026 06:08:29 +0100</pubDate>
-				<guid>http://localhost:58295/tags/bot/</guid>
+				<guid>http://localhost:61339/tags/bot/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>LLMs</title>
-				<link>http://localhost:58295/tags/llms/</link>
+				<link>http://localhost:61339/tags/llms/</link>
 				<pubDate>Sat, 18 Apr 2026 06:08:29 +0100</pubDate>
-				<guid>http://localhost:58295/tags/llms/</guid>
+				<guid>http://localhost:61339/tags/llms/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Algorithm</title>
-				<link>http://localhost:58295/tags/algorithm/</link>
+				<link>http://localhost:61339/tags/algorithm/</link>
 				<pubDate>Sat, 20 Dec 2025 12:30:29 +0100</pubDate>
-				<guid>http://localhost:58295/tags/algorithm/</guid>
+				<guid>http://localhost:61339/tags/algorithm/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Engineering</title>
-				<link>http://localhost:58295/tags/engineering/</link>
+				<link>http://localhost:61339/tags/engineering/</link>
 				<pubDate>Sat, 20 Dec 2025 12:30:29 +0100</pubDate>
-				<guid>http://localhost:58295/tags/engineering/</guid>
+				<guid>http://localhost:61339/tags/engineering/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Hashing</title>
-				<link>http://localhost:58295/tags/hashing/</link>
+				<link>http://localhost:61339/tags/hashing/</link>
 				<pubDate>Sat, 20 Dec 2025 12:30:29 +0100</pubDate>
-				<guid>http://localhost:58295/tags/hashing/</guid>
+				<guid>http://localhost:61339/tags/hashing/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Math</title>
-				<link>http://localhost:58295/tags/math/</link>
+				<link>http://localhost:61339/tags/math/</link>
 				<pubDate>Sat, 20 Dec 2025 12:30:29 +0100</pubDate>
-				<guid>http://localhost:58295/tags/math/</guid>
+				<guid>http://localhost:61339/tags/math/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Music</title>
-				<link>http://localhost:58295/tags/music/</link>
+				<link>http://localhost:61339/tags/music/</link>
 				<pubDate>Sat, 20 Dec 2025 12:30:29 +0100</pubDate>
-				<guid>http://localhost:58295/tags/music/</guid>
+				<guid>http://localhost:61339/tags/music/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Signal Analysis</title>
-				<link>http://localhost:58295/tags/signal-analysis/</link>
+				<link>http://localhost:61339/tags/signal-analysis/</link>
 				<pubDate>Sat, 20 Dec 2025 12:30:29 +0100</pubDate>
-				<guid>http://localhost:58295/tags/signal-analysis/</guid>
+				<guid>http://localhost:61339/tags/signal-analysis/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Tokenizers</title>
-				<link>http://localhost:58295/tags/tokenizers/</link>
+				<link>http://localhost:61339/tags/tokenizers/</link>
 				<pubDate>Sat, 29 Nov 2025 18:08:29 +0100</pubDate>
-				<guid>http://localhost:58295/tags/tokenizers/</guid>
+				<guid>http://localhost:61339/tags/tokenizers/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Convex Optimization</title>
-				<link>http://localhost:58295/tags/convex-optimization/</link>
+				<link>http://localhost:61339/tags/convex-optimization/</link>
 				<pubDate>Sun, 09 Nov 2025 13:44:57 +0100</pubDate>
-				<guid>http://localhost:58295/tags/convex-optimization/</guid>
+				<guid>http://localhost:61339/tags/convex-optimization/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>KKT</title>
-				<link>http://localhost:58295/tags/kkt/</link>
+				<link>http://localhost:61339/tags/kkt/</link>
 				<pubDate>Sun, 09 Nov 2025 13:44:57 +0100</pubDate>
-				<guid>http://localhost:58295/tags/kkt/</guid>
+				<guid>http://localhost:61339/tags/kkt/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Linear Programming</title>
-				<link>http://localhost:58295/tags/linear-programming/</link>
+				<link>http://localhost:61339/tags/linear-programming/</link>
 				<pubDate>Sun, 09 Nov 2025 13:44:57 +0100</pubDate>
-				<guid>http://localhost:58295/tags/linear-programming/</guid>
+				<guid>http://localhost:61339/tags/linear-programming/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Optimization</title>
-				<link>http://localhost:58295/tags/optimization/</link>
+				<link>http://localhost:61339/tags/optimization/</link>
 				<pubDate>Sun, 09 Nov 2025 13:44:57 +0100</pubDate>
-				<guid>http://localhost:58295/tags/optimization/</guid>
+				<guid>http://localhost:61339/tags/optimization/</guid>
 				<description></description>
 			</item>
 	</channel>

@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>Matrix Multiplication on Slow Data</title>
-		<link>http://localhost:58295/tags/matrix-multiplication/</link>
+		<link>http://localhost:61339/tags/matrix-multiplication/</link>
 		<description>Recent content in Matrix Multiplication on Slow Data</description>
 		<generator>Hugo</generator>
 		<language>en-us</language>
@@ -12,13 +12,13 @@
 		
 			<lastBuildDate>Tue, 15 Dec 2026 13:15:57 +0100</lastBuildDate>
 		
-			<atom:link href="http://localhost:58295/tags/matrix-multiplication/index.xml" rel="self" type="application/rss+xml" />
+			<atom:link href="http://localhost:61339/tags/matrix-multiplication/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>Notes on OpenAI&#39;s Euclidean tensor theory</title>
-				<link>http://localhost:58295/drafts/matrix_multiplication/</link>
+				<link>http://localhost:61339/blog/matrix_multiplication/</link>
 				<pubDate>Tue, 15 Dec 2026 13:15:57 +0100</pubDate>
-				<guid>http://localhost:58295/drafts/matrix_multiplication/</guid>
-				<description>&lt;p&gt;By now, pretty much everyone has heard about the absurd stream of open math problems OpenAI has been solving over the last few months: the math community is practically drowning in proofs of long-standing conjectures. Until recently, though, many mathematicians (myself included) felt that most of these proofs still lived inside the &amp;ldquo;convex hull&amp;rdquo; of known results and techniques. OpenAI&amp;rsquo;s new geometric theory of tensors, built on Strassen&amp;rsquo;s 1988 framework, as well as its very recent arithmetization, are the first time it genuinely felt like we stepped outside that convex hull. Indeed, my personal feeling is that we actually substantially expanded our mathematical understanding rather than &amp;ldquo;just filled holes&amp;rdquo;. Obviously, I do not claim to have read or understood all the published proofs (or even all the statements they prove) and I could not cleanly articulate why earlier results did not give me that feeling of &amp;ldquo;truly new&amp;rdquo;, so I won&amp;rsquo;t try. Instead, I&amp;rsquo;ll walk through the ideas I managed to grasp from this geometric theory of tensors and give some context for why it opens up questions that previous techniques couldn&amp;rsquo;t touch.&lt;/p&gt;</description>
+				<guid>http://localhost:61339/blog/matrix_multiplication/</guid>
+				<description>&lt;p&gt;It&amp;rsquo;s been a while since I&amp;rsquo;ve written anything here, so I forced myself to sit down and write this despite being rather busy. These are essentially my working notes, and I&amp;rsquo;m sure there are mistakes. Please point them out in the comments!&lt;/p&gt;&#xA;&lt;p&gt;By now, pretty much everyone has heard about the absurd number of open problems OpenAI has been solving over the last few months. The mathematical community is practically drowning in proofs of long-standing conjectures.&#xA;Until recently, though, I had the impression (shared by quite a few mathematicians, I believe) that most of these proofs still lived inside the “convex hull” of known results and techniques.&#xA;OpenAI&amp;rsquo;s new geometric theory of tensors, built on Strassen&amp;rsquo;s 1988 framework, is the first time I genuinely felt we&amp;rsquo;d stepped outside that convex hull. Its recent arithmetization even more so. I couldn&amp;rsquo;t tell you precisely why. I certainly haven&amp;rsquo;t read all the proofs (or even all the statements), and I&amp;rsquo;d have a hard time articulating what makes a mathematical idea feel genuinely new to me. So I won&amp;rsquo;t try. What I can do is walk you through the bits of this theory I&amp;rsquo;ve managed to understand, and hopefully convey some of what I find so exciting about it.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>
